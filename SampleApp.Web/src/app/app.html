@@ -1,0 +1,56 @@
+<main class="page-shell">
+  <section class="weather-card" aria-labelledby="weather-heading">
+    <div class="hero">
+      <div class="hero-header">
+        <div>
+          <p class="eyebrow">Sample Weather Feed</p>
+          <h1 id="weather-heading">Weather forecast</h1>
+        </div>
+        <button
+          class="refresh-btn"
+          (click)="loadForecasts()"
+          [disabled]="isLoading()"
+          [attr.aria-label]="isLoading() ? 'Loading weather data' : 'Refresh weather data'"
+        >
+          @if (isLoading()) {
+            <span class="spinner"></span>
+          } @else {
+            ⟳
+          }
+        </button>
+      </div>
+      <p class="intro">
+        Live data loaded from the ASP.NET API endpoint.
+      </p>
+    </div>
+
+    @if (isLoading()) {
+      <p class="status">Loading weather data...</p>
+    } @else if (errorMessage()) {
+      <p class="status error">{{ errorMessage() }}</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Summary</th>
+              <th scope="col">Temp (C)</th>
+              <th scope="col">Temp (F)</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (forecast of forecasts(); track forecast.date) {
+              <tr>
+                <td>{{ forecast.date }}</td>
+                <td>{{ forecast.summary }}</td>
+                <td>{{ forecast.temperatureC }}</td>
+                <td>{{ forecast.temperatureF }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</main>
